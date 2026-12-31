@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - College Management System</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body data-page="attendance">
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">
+                College CMS
+                <span>College Management System</span>
+            </div>
+            <nav class="nav">
+                <a href="{{ url_for('home') }}">Dashboard</a>
+                <a href="{{ url_for('students_page') }}">Students</a>
+                <a href="{{ url_for('attendance_page') }}" class="active">Attendance</a>
+                <a href="{{ url_for('marks_page') }}">Marks</a>
+            </nav>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <div>
+                    <h1>Attendance Management</h1>
+                    <div class="subtitle">Mark Present or Absent date-wise and track attendance percentage</div>
+                </div>
+                <a class="btn btn-secondary" href="{{ url_for('home') }}">Back to Dashboard</a>
+            </header>
+
+            <main class="content">
+                <div id="message" class="alert" hidden></div>
+
+                <!-- Mark attendance form -->
+                <section class="panel">
+                    <h2>Mark Attendance</h2>
+                    <form id="attendanceForm" novalidate>
+                        <div class="form-grid cols-3">
+                            <div class="form-group">
+                                <label for="attStudent">Student</label>
+                                <select id="attStudent" name="student_id" required>
+                                    <option value="">Loading students...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="attDate">Date</label>
+                                <input type="date" id="attDate" name="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="attStatus">Status</label>
+                                <select id="attStatus" name="status" required>
+                                    <option value="Present">Present</option>
+                                    <option value="Absent">Absent</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p class="hint">Each student has only one attendance entry per date. Saving again for the same student and date updates the status instead of creating a duplicate.</p>
+                        <button type="submit" class="btn btn-primary">Save Attendance</button>
+                    </form>
+                </section>
+
+                <!-- Attendance percentage summary -->
+                <section class="panel">
+                    <h2>Attendance Percentage Summary</h2>
+                    <div class="summary-strip">
+                        <div>
+                            <span class="summary-label">Overall Attendance</span>
+                            <strong id="overallAttPct">0%</strong>
+                        </div>
+                        <div>
+                            <span class="summary-label">Total Present Records</span>
+                            <strong id="totalPresentCount">0</strong>
+                        </div>
+                        <div>
+                            <span class="summary-label">Total Absent Records</span>
+                            <strong id="totalAbsentCount">0</strong>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Roll Number</th>
+                                    <th>Name</th>
+                                    <th>Present Days</th>
+                                    <th>Absent Days</th>
+                                    <th>Total Days</th>
+                                    <th>Attendance %</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attSummaryTable">
+                                <tr><td colspan="6" class="empty">Loading summary...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Attendance history with filters -->
+                <section class="panel">
+                    <h2>Attendance Records</h2>
+                    <div class="search-bar">
+                        <input type="date" id="filterDate" aria-label="Filter by date">
+                        <select id="filterStudent" aria-label="Filter by student">
+                            <option value="">All Students</option>
+                        </select>
+                        <button type="button" class="btn btn-primary" id="applyAttFilters">Filter</button>
+                        <button type="button" class="btn btn-secondary" id="clearAttFilters">Clear</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Date</th>
+                                    <th>Roll Number</th>
+                                    <th>Name</th>
+                                    <th>Status</th>
+                                    <th>Marked On</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTable">
+                                <tr><td colspan="7" class="empty">Loading attendance...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Edit attendance modal -->
+    <div id="editAttendanceModal" class="modal" hidden>
+        <div class="modal-content" style="max-width: 460px;">
+            <h3>Edit Attendance</h3>
+            <form id="editAttendanceForm" novalidate>
+                <input type="hidden" id="editAttendanceId">
+                <p id="editAttendanceInfo" class="hint"></p>
+                <div class="form-group">
+                    <label for="editAttendanceDate">Date</label>
+                    <input type="date" id="editAttendanceDate" required>
+                </div>
+                <div class="form-group" style="margin-top: 12px;">
+                    <label for="editAttendanceStatus">Status</label>
+                    <select id="editAttendanceStatus" required>
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEditAttendance">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

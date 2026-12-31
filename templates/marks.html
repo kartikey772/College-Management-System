@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marks - College Management System</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body data-page="marks">
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">
+                College CMS
+                <span>College Management System</span>
+            </div>
+            <nav class="nav">
+                <a href="{{ url_for('home') }}">Dashboard</a>
+                <a href="{{ url_for('students_page') }}">Students</a>
+                <a href="{{ url_for('attendance_page') }}">Attendance</a>
+                <a href="{{ url_for('marks_page') }}" class="active">Marks</a>
+            </nav>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <div>
+                    <h1>Marks Management</h1>
+                    <div class="subtitle">Enter subject marks and view student-wise totals and percentages</div>
+                </div>
+                <a class="btn btn-secondary" href="{{ url_for('home') }}">Back to Dashboard</a>
+            </header>
+
+            <main class="content">
+                <div id="message" class="alert" hidden></div>
+
+                <!-- Add marks form -->
+                <section class="panel">
+                    <h2>Add Marks</h2>
+                    <form id="addMarkForm" novalidate>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="markStudent">Student</label>
+                                <select id="markStudent" name="student_id" required>
+                                    <option value="">Loading students...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="markSubject">Subject Name</label>
+                                <input type="text" id="markSubject" name="subject" placeholder="e.g. Mathematics" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="markMax">Maximum Marks</label>
+                                <input type="number" id="markMax" name="max_marks" min="1" step="any" value="100" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="markObtained">Obtained Marks</label>
+                                <input type="number" id="markObtained" name="marks_obtained" min="0" step="any" placeholder="e.g. 85" required>
+                            </div>
+                        </div>
+                        <p class="hint">Percentage = Obtained Marks &divide; Maximum Marks &times; 100. Re-entering the same subject for a student updates their existing marks.</p>
+                        <button type="submit" class="btn btn-primary">Save Marks</button>
+                    </form>
+                </section>
+
+                <!-- Student-wise totals and percentages -->
+                <section class="panel">
+                    <h2>Student-wise Total &amp; Percentage</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Roll Number</th>
+                                    <th>Name</th>
+                                    <th>Subjects</th>
+                                    <th>Total Obtained</th>
+                                    <th>Total Maximum</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody id="marksSummaryTable">
+                                <tr><td colspan="6" class="empty">Loading totals...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Detailed marks records -->
+                <section class="panel">
+                    <h2>Marks Records</h2>
+                    <div class="search-bar">
+                        <select id="filterMarkStudent" aria-label="Filter marks by student">
+                            <option value="">All Students</option>
+                        </select>
+                        <button type="button" class="btn btn-primary" id="applyMarkFilter">Show Student</button>
+                        <button type="button" class="btn btn-secondary" id="clearMarkFilter">Show All</button>
+                    </div>
+                    <div id="studentTotalBanner" class="summary-strip" hidden>
+                        <div>
+                            <span class="summary-label">Student</span>
+                            <strong id="bannerStudentName">-</strong>
+                        </div>
+                        <div>
+                            <span class="summary-label">Total Marks</span>
+                            <strong id="bannerTotalMarks">0 / 0</strong>
+                        </div>
+                        <div>
+                            <span class="summary-label">Percentage</span>
+                            <strong id="bannerPercentage">0%</strong>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Student</th>
+                                    <th>Roll Number</th>
+                                    <th>Subject</th>
+                                    <th>Obtained</th>
+                                    <th>Max Marks</th>
+                                    <th>Percentage</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="marksTable">
+                                <tr><td colspan="8" class="empty">Loading marks...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Edit marks modal -->
+    <div id="editMarkModal" class="modal" hidden>
+        <div class="modal-content" style="max-width: 520px;">
+            <h3>Edit Marks</h3>
+            <form id="editMarkForm" novalidate>
+                <input type="hidden" id="editMarkId">
+                <p id="editMarkInfo" class="hint"></p>
+                <div class="form-group">
+                    <label for="editMarkSubject">Subject Name</label>
+                    <input type="text" id="editMarkSubject" required>
+                </div>
+                <div class="form-grid" style="margin-top: 12px;">
+                    <div class="form-group">
+                        <label for="editMarkObtained">Obtained Marks</label>
+                        <input type="number" id="editMarkObtained" min="0" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editMarkMax">Maximum Marks</label>
+                        <input type="number" id="editMarkMax" min="1" step="any" required>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEditMark">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

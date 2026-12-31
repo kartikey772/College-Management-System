@@ -1,0 +1,528 @@
+/* ==========================================================================
+   static/style.css
+   Shared styling for all dashboard pages.
+   ========================================================================== */
+
+/* --- Colors and reusable values ----------------------------------------- */
+:root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --sidebar: #111827;
+    --sidebar-hover: #1f2937;
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --success: #065f46;
+    --danger: #dc2626;
+}
+
+/* Reset default browser spacing and make widths easier to calculate */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- Overall layout: sidebar on the left, main area on the right --------- */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #111827, #1e293b);
+    color: #f9fafb;
+    padding: 24px 16px;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 700;
+    padding: 0 12px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 20px;
+}
+
+.brand span {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: #9ca3af;
+    margin-top: 2px;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav a {
+    padding: 11px 14px;
+    border-radius: 8px;
+    color: #d1d5db;
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.main {
+    flex: 1;
+    min-width: 0; /* allows tables to scroll instead of stretching the page */
+}
+
+.topbar {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.topbar h1 {
+    font-size: 22px;
+}
+
+.topbar .subtitle {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.content {
+    padding: 28px 32px;
+}
+
+/* --- Statistics cards ---------------------------------------------------- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.stat-value {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-top: 6px;
+    word-break: break-word;
+}
+
+/* --- Panels, tables and badges ------------------------------------------- */
+.panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 24px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.panel h2 {
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+th {
+    background: #f8fafc;
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+tbody tr:hover {
+    background: #f9fafb;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Attendance status colors */
+.badge.present {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.badge.absent {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.badge.late {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 13px;
+    margin: -6px 0 14px;
+}
+
+/* Status selector in the "Mark Attendance" table */
+.attendance-status {
+    min-width: 105px;
+    padding: 6px 8px;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 28px 12px;
+}
+
+/* --- Buttons ------------------------------------------------------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: #f3f4f6;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.btn-secondary:hover {
+    background: #e5e7eb;
+}
+
+.btn-danger {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
+.btn-danger:hover {
+    background: #fecaca;
+}
+
+.btn-sm {
+    padding: 6px 11px;
+    font-size: 13px;
+}
+
+.quick-actions,
+.row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.row-actions {
+    gap: 6px;
+}
+
+/* --- Search bar and forms ------------------------------------------------ */
+.search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.search-bar input {
+    flex: 1;
+    min-width: 180px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    background: #ffffff;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #c7d2fe;
+    border-color: var(--primary);
+}
+
+.form-card {
+    max-width: 700px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-actions {
+    margin-top: 22px;
+    display: flex;
+    gap: 10px;
+}
+
+/* --- Success and error messages ------------------------------------------ */
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.alert.success {
+    background: #ecfdf5;
+    color: var(--success);
+    border: 1px solid #a7f3d0;
+}
+
+.alert.error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* --- Edit modal ---------------------------------------------------------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+}
+
+/* Needed because "hidden" alone would be overridden by display: flex above */
+.modal[hidden] {
+    display: none;
+}
+
+.modal-content {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 24px;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h3 {
+    margin-bottom: 18px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* --- Extra helpers for the simplified 3-module layout -------------------- */
+.form-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.quick-actions {
+    margin-top: 20px;
+}
+
+.form-actions {
+    margin-top: 18px;
+}
+
+.form-group + .form-group {
+    min-width: 0;
+}
+
+/* Colored top border and number tint for dashboard stat cards */
+.stat-card {
+    border-top: 4px solid var(--primary);
+}
+
+.stat-card.accent-blue { border-top-color: #4f46e5; }
+.stat-card.accent-blue .stat-value { color: #4f46e5; }
+
+.stat-card.accent-green { border-top-color: #059669; }
+.stat-card.accent-green .stat-value { color: #059669; }
+
+.stat-card.accent-red { border-top-color: #dc2626; }
+.stat-card.accent-red .stat-value { color: #dc2626; }
+
+.stat-card.accent-purple { border-top-color: #7c3aed; }
+.stat-card.accent-purple .stat-value { color: #7c3aed; }
+
+.stat-card.accent-teal { border-top-color: #0d9488; }
+.stat-card.accent-teal .stat-value { color: #0d9488; }
+
+/* Compact horizontal strip used for totals and percentage highlights */
+.summary-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+}
+
+.summary-strip .summary-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.summary-strip strong {
+    display: block;
+    font-size: 20px;
+    color: var(--primary-dark);
+    margin-top: 2px;
+}
+
+.summary-strip[hidden] {
+    display: none;
+}
+
+/* --- Responsive layout for tablets and phones ---------------------------- */
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .brand {
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+    }
+
+    .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .topbar,
+    .content {
+        padding: 18px 16px;
+    }
+
+    .form-grid,
+    .form-grid.cols-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .search-bar input,
+    .search-bar select {
+        min-width: 100%;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .form-grid.cols-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar {
+        width: 210px;
+    }
+}

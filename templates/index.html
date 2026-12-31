@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - College Management System</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body data-page="dashboard">
+    <div class="layout">
+        <!-- Sidebar navigation (same on every page) -->
+        <aside class="sidebar">
+            <div class="brand">
+                College CMS
+                <span>College Management System</span>
+            </div>
+            <nav class="nav">
+                <a href="{{ url_for('home') }}" class="active">Dashboard</a>
+                <a href="{{ url_for('students_page') }}">Students</a>
+                <a href="{{ url_for('attendance_page') }}">Attendance</a>
+                <a href="{{ url_for('marks_page') }}">Marks</a>
+            </nav>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <div class="subtitle">College overview &middot; Today is {{ today }}</div>
+                </div>
+                <a class="btn btn-primary" href="{{ url_for('students_page') }}">+ Add Student</a>
+            </header>
+
+            <main class="content">
+                <div id="message" class="alert" hidden></div>
+
+                <!-- 5 key statistics calculated by Flask from SQLite -->
+                <section class="stats-grid">
+                    <div class="stat-card accent-blue">
+                        <div class="stat-label">Total Students</div>
+                        <div class="stat-value" id="totalStudents">{{ stats.total_students }}</div>
+                    </div>
+                    <div class="stat-card accent-green">
+                        <div class="stat-label">Today's Present</div>
+                        <div class="stat-value" id="todayPresent">{{ stats.today_present }}</div>
+                    </div>
+                    <div class="stat-card accent-red">
+                        <div class="stat-label">Today's Absent</div>
+                        <div class="stat-value" id="todayAbsent">{{ stats.today_absent }}</div>
+                    </div>
+                    <div class="stat-card accent-purple">
+                        <div class="stat-label">Total Marks Records</div>
+                        <div class="stat-value" id="totalMarks">{{ stats.total_marks }}</div>
+                    </div>
+                    <div class="stat-card accent-teal">
+                        <div class="stat-label">Overall Attendance</div>
+                        <div class="stat-value" id="overallAttendance">{{ stats.overall_attendance }}%</div>
+                    </div>
+                </section>
+
+                <div class="quick-actions">
+                    <a class="btn btn-secondary" href="{{ url_for('students_page') }}">Manage Students</a>
+                    <a class="btn btn-secondary" href="{{ url_for('attendance_page') }}">Mark Attendance</a>
+                    <a class="btn btn-secondary" href="{{ url_for('marks_page') }}">Enter Marks</a>
+                </div>
+
+                <section class="panel">
+                    <h2>Recently Added Students</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Roll Number</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Semester</th>
+                                    <th>Email</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTable">
+                                <tr><td colspan="5" class="empty">Loading students...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
